@@ -3,178 +3,472 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rik Studio - 9:16 Prep &amp; Watermark</title>
+  <title>Rik Studio - All-in-One Creator Tools</title>
   <style>
     :root {
-      --bg: #0b0d0c;
-      --card: #141715;
-      --card-2: #1c201d;
-      --border: #282e2b;
+      --bg: #0a0c0b;
+      --card: #131614;
+      --card-2: #1b1f1c;
+      --border: #262c28;
       --text: #f3f5f4;
-      --muted: #98a39e;
+      --muted: #94a09a;
       --accent: #22c55e;
-      --accent-ink: #07130b;
+      --accent-ink: #061209;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 18px 14px 56px; }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 86px; }
     .wrap { max-width: 540px; margin: 0 auto; }
-    header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .logo { background: var(--accent); color: var(--accent-ink); font-weight: 900; padding: 7px 10px; border-radius: 10px; font-size: 13px; }
-    h1 { font-size: 18px; }
-    .sub { font-size: 12px; color: var(--muted); }
-    .box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+
+    /* Header */
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      background: var(--accent); color: var(--accent-ink); font-weight: 900;
+      padding: 7px 10px; border-radius: 10px; font-size: 13px; letter-spacing: 0.5px; flex-shrink: 0;
+    }
+    h1 { font-size: 17px; }
+    .sub { font-size: 11px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pill {
+      font-size: 10px; font-weight: 700; color: var(--accent);
+      border: 1px solid rgba(34,197,94,0.35); background: rgba(34,197,94,0.1);
+      padding: 4px 8px; border-radius: 999px;
+    }
+
+    /* Views */
+    .view { display: none; animation: fade 0.18s ease; }
+    .view.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    }
+    .box h2 { font-size: 15px; margin-bottom: 4px; }
+    .box p.desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+
     label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
-    input[type="text"], input[type="file"], select {
+    input[type="text"], input[type="file"], select, textarea {
       width: 100%; background: var(--card-2); border: 1px solid var(--border);
       color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 13px; outline: none;
     }
+    textarea { min-height: 76px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    button {
-      width: 100%; margin-top: 12px; background: var(--accent); color: var(--accent-ink);
-      border: 0; border-radius: 12px; padding: 12px; font-weight: 800; font-size: 14px; cursor: pointer;
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    button, .btn {
+      background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 11px;
+      padding: 11px 14px; font-weight: 800; font-size: 13px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
+    button.full, .btn.full { width: 100%; margin-top: 12px; }
+    button.sec, .btn.sec { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+
     .preview {
-      margin-top: 12px; background: #070808; border: 1px solid var(--border);
+      margin-top: 12px; background: #060707; border: 1px solid var(--border);
       border-radius: 14px; padding: 10px; display: flex; justify-content: center;
     }
-    canvas { width: 100%; max-width: 280px; aspect-ratio: 9 / 16; border-radius: 10px; background: #111; }
+    canvas { width: 100%; max-width: 240px; aspect-ratio: 9 / 16; border-radius: 10px; background: #101211; }
+    canvas.checker {
+      background-image: linear-gradient(45deg,#1b1f1c 25%,transparent 25%),
+        linear-gradient(-45deg,#1b1f1c 25%,transparent 25%),
+        linear-gradient(45deg,transparent 75%,#1b1f1c 75%),
+        linear-gradient(-45deg,transparent 75%,#1b1f1c 75%);
+      background-size: 16px 16px;
+      background-position: 0 0,0 8px,8px -8px,-8px 0;
+    }
+
+    /* Output Card */
+    .out-card {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    /* Vault List */
+    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .item {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .item-meta { min-width: 0; flex: 1; }
+    .item strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Bottom Nav */
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(10, 12, 11, 0.96); border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px 10px; gap: 4px;
+    }
+    .nav-btn {
+      background: transparent; color: var(--muted); border: 0; border-radius: 10px;
+      padding: 7px 4px; font-size: 10px; font-weight: 700; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 16px; }
+    .nav-btn.active { color: var(--accent); background: rgba(34,197,94,0.1); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="logo">RS</div>
-      <div>
-        <h1>Rik Studio</h1>
-        <div class="sub">Gratis · Tanpa Login · 9:16 Prep &amp; Watermark</div>
+      <div class="brand">
+        <div class="logo">RS</div>
+        <div>
+          <h1>Rik Studio</h1>
+          <div class="sub">Toolkit Gratis Kreator &amp; Editor</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn" style="padding:5px 10px;font-size:11px;border-radius:999px;" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">WA Channel</a>
+        <span class="pill">FREE</span>
       </div>
     </header>
 
-    <section class="box">
-      <label for="imgInput">Pilih Foto (opsional untuk teks saja)</label>
-      <input id="imgInput" type="file" accept="image/*" />
+    <!-- MENU 1: STUDIO 9:16 -->
+    <section id="view-studio" class="view active">
+      <div class="box">
+        <h2>Studio Foto 9:16</h2>
+        <p class="desc">Crop otomatis 9:16, atur tone, dan tambah watermark tipis.</p>
 
-      <div class="grid2">
-        <div>
-          <label for="moodSel">Tone</label>
-          <select id="moodSel">
-            <option value="none">Natural</option>
-            <option value="contrast(1.22) brightness(0.86) saturate(0.85)">Dark Minimal</option>
-            <option value="contrast(1.16) saturate(1.15)">Clean Pop</option>
-            <option value="grayscale(1) contrast(1.25)">BW Editorial</option>
-          </select>
+        <label for="sFile">Pilih Foto</label>
+        <input id="sFile" type="file" accept="image/*" />
+
+        <div class="grid2">
+          <div>
+            <label for="sTone">Tone</label>
+            <select id="sTone">
+              <option value="none">Natural</option>
+              <option value="contrast(1.22) brightness(0.86) saturate(0.85)">Dark Minimal</option>
+              <option value="contrast(1.16) saturate(1.18)">Clean Pop</option>
+              <option value="grayscale(1) contrast(1.25)">BW Editorial</option>
+            </select>
+          </div>
+          <div>
+            <label for="sPos">Posisi Watermark</label>
+            <select id="sPos">
+              <option value="center">Tengah</option>
+              <option value="bottom">Bawah</option>
+              <option value="top">Atas</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label for="posSel">Posisi Watermark</label>
-          <select id="posSel">
-            <option value="center">Tengah</option>
-            <option value="bottom">Bawah</option>
-            <option value="top">Atas</option>
-          </select>
+
+        <label for="sWm">Teks Watermark</label>
+        <input id="sWm" type="text" placeholder="Contoh: 9:16 · @handle" />
+
+        <button class="full" id="sDl" type="button">Download PNG 9:16</button>
+
+        <div class="preview">
+          <canvas id="sCanvas" width="1080" height="1920"></canvas>
         </div>
       </div>
+    </section>
 
-      <label for="wmText">Teks Watermark / Tag</label>
-      <input id="wmText" type="text" placeholder="Contoh: 9:16 · @handle" />
+    <!-- MENU 2: QUOTE / LIRIK OVERLAY -->
+    <section id="view-quote" class="view">
+      <div class="box">
+        <h2>Quote &amp; Lirik Overlay</h2>
+        <p class="desc">Bikin gambar teks 9:16 untuk ditempel di CapCut atau Alight Motion.</p>
 
-      <label for="quoteText">Teks Quote / Lirik (opsional)</label>
-      <input id="quoteText" type="text" placeholder="Tulis lirik atau quote singkat..." />
+        <label for="qText">Teks Quote / Lirik</label>
+        <textarea id="qText" placeholder="Tulis lirik atau quote singkat di sini..."></textarea>
 
-      <button id="dlBtn" type="button">Download Hasil 9:16 (PNG)</button>
+        <div class="grid2">
+          <div>
+            <label for="qBg">Background</label>
+            <select id="qBg">
+              <option value="transparent">Transparan (Overlay)</option>
+              <option value="dark">Hitam Minimalis</option>
+            </select>
+          </div>
+          <div>
+            <label for="qSize">Ukuran Teks</label>
+            <select id="qSize">
+              <option value="52">Sedang</option>
+              <option value="68">Besar</option>
+              <option value="40">Kecil Rapi</option>
+            </select>
+          </div>
+        </div>
 
-      <div class="preview">
-        <canvas id="c" width="1080" height="1920"></canvas>
+        <label for="qSub">Credit / Sub-teks (opsional)</label>
+        <input id="qSub" type="text" placeholder="Contoh: @handle" />
+
+        <button class="full" id="qDl" type="button">Download Overlay PNG</button>
+
+        <div class="preview">
+          <canvas id="qCanvas" class="checker" width="1080" height="1920"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU 3: HOOK & HASHTAG -->
+    <section id="view-hook" class="view">
+      <div class="box">
+        <h2>Hook &amp; Hashtag Generator</h2>
+        <p class="desc">Siap copy buat TikTok, Reels, atau YouTube Shorts.</p>
+
+        <label for="hCat">Pilih Tema Konten</label>
+        <select id="hCat">
+          <option value="jj">Jedag Jedug / Alight Motion</option>
+          <option value="galau">Lyric / Quote Galau</option>
+          <option value="tpl">Template CapCut / Aesthetic</option>
+          <option value="global">Global / English Caption</option>
+        </select>
+
+        <div class="row">
+          <button id="hGen" type="button">Acak Lagi</button>
+          <button id="hCopy" class="sec" type="button">Copy Teks</button>
+        </div>
+
+        <div id="hOut" class="out-card"></div>
+      </div>
+    </section>
+
+    <!-- MENU 4: LINK VAULT -->
+    <section id="view-vault" class="view">
+      <div class="box">
+        <h2>Saluran WhatsApp Resmi</h2>
+        <p class="desc">Update preset, template, dan info rilis terbaru Rik Studio.</p>
+        <a class="btn full" style="margin-top:0;" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Gabung Saluran WhatsApp</a>
+      </div>
+
+      <div class="box">
+        <h2>Link Vault</h2>
+        <p class="desc">Simpan link preset AM, template CapCut, atau bahan edit (tersimpan di HP ini).</p>
+
+        <label for="vTitle">Nama / Judul</label>
+        <input id="vTitle" type="text" placeholder="Contoh: Preset Beat Clean" />
+
+        <label for="vUrl">URL Link</label>
+        <input id="vUrl" type="text" placeholder="https://alight.link/... atau link CapCut" />
+
+        <button class="full" id="vAdd" type="button">Simpan Link</button>
+      </div>
+
+      <div class="box">
+        <h2>Daftar Tersimpan</h2>
+        <div id="vList" class="list"></div>
       </div>
     </section>
   </div>
 
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-target="view-studio"><span class="ico">🖼️</span>Studio</button>
+      <button class="nav-btn" data-target="view-quote"><span class="ico">✍️</span>Quote</button>
+      <button class="nav-btn" data-target="view-hook"><span class="ico">🔥</span>Hook</button>
+      <button class="nav-btn" data-target="view-vault"><span class="ico">🔗</span>Vault</button>
+    </div>
+  </nav>
+
   <script>
-    const c = document.getElementById("c");
-    const ctx = c.getContext("2d");
-    const imgInput = document.getElementById("imgInput");
-    const moodSel = document.getElementById("moodSel");
-    const posSel = document.getElementById("posSel");
-    const wmText = document.getElementById("wmText");
-    const quoteText = document.getElementById("quoteText");
+    // Navigasi antar menu
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.target).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
 
-    let img = null;
-
-    function draw() {
-      ctx.save();
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.fillStyle = "#0e1110";
-      ctx.fillRect(0, 0, c.width, c.height);
-
-      if (img) {
-        ctx.filter = moodSel.value;
-        const scale = Math.max(c.width / img.width, c.height / img.height);
-        const w = img.width * scale;
-        const h = img.height * scale;
-        ctx.drawImage(img, (c.width - w) / 2, (c.height - h) / 2, w, h);
-        ctx.filter = "none";
-      }
-
-      const quote = quoteText.value.trim();
-      if (quote) {
-        ctx.fillStyle = "rgba(0,0,0,0.45)";
-        ctx.fillRect(0, 0, c.width, c.height);
-        ctx.fillStyle = "#f4f6f5";
-        ctx.font = "700 54px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        wrapText(quote, c.width / 2, c.height * 0.48, c.width - 140, 72);
-      }
-
-      const wm = wmText.value.trim();
-      if (wm) {
-        const y = posSel.value === "top" ? 140 : posSel.value === "bottom" ? c.height - 130 : c.height / 2;
-        ctx.fillStyle = "rgba(255,255,255,0.72)";
-        ctx.font = "600 34px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(wm, c.width / 2, y);
-      }
-      ctx.restore();
-    }
-
-    function wrapText(text, x, y, maxW, lineH) {
+    // Helper bungkus teks canvas
+    function drawWrapped(ctx, text, x, y, maxW, lineH) {
       const words = text.split(/\s+/);
-      let line = "";
-      const lines = [];
-      for (const word of words) {
-        const test = line ? `${line} ${word}` : word;
-        if (ctx.measureText(test).width > maxW && line) {
-          lines.push(line);
-          line = word;
-        } else {
-          line = test;
-        }
+      let line = "", lines = [];
+      for (const w of words) {
+        const test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+        else line = test;
       }
-      lines.push(line);
+      if (line) lines.push(line);
       const startY = y - ((lines.length - 1) * lineH) / 2;
       lines.forEach((l, i) => ctx.fillText(l, x, startY + i * lineH));
     }
 
-    imgInput.addEventListener("change", (e) => {
+    // --- MENU 1: STUDIO 9:16 ---
+    const sCanvas = document.getElementById("sCanvas");
+    const sCtx = sCanvas.getContext("2d");
+    let sImg = null;
+
+    function drawStudio() {
+      sCtx.save();
+      sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+      sCtx.fillStyle = "#0e1110";
+      sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+
+      if (sImg) {
+        sCtx.filter = document.getElementById("sTone").value;
+        const sc = Math.max(sCanvas.width / sImg.width, sCanvas.height / sImg.height);
+        const w = sImg.width * sc, h = sImg.height * sc;
+        sCtx.drawImage(sImg, (sCanvas.width - w) / 2, (sCanvas.height - h) / 2, w, h);
+        sCtx.filter = "none";
+      } else {
+        sCtx.fillStyle = "#6b7771";
+        sCtx.font = "600 36px system-ui, sans-serif";
+        sCtx.textAlign = "center";
+        sCtx.fillText("Upload Foto 9:16", sCanvas.width / 2, sCanvas.height / 2);
+      }
+
+      const wm = document.getElementById("sWm").value.trim();
+      if (wm) {
+        const pos = document.getElementById("sPos").value;
+        const y = pos === "top" ? 130 : pos === "bottom" ? sCanvas.height - 130 : sCanvas.height / 2;
+        sCtx.fillStyle = "rgba(255,255,255,0.75)";
+        sCtx.font = "600 34px system-ui, sans-serif";
+        sCtx.textAlign = "center";
+        sCtx.fillText(wm, sCanvas.width / 2, y);
+      }
+      sCtx.restore();
+    }
+
+    document.getElementById("sFile").addEventListener("change", e => {
       const f = e.target.files?.[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => {
-        const im = new Image();
-        im.onload = () => { img = im; draw(); };
-        im.src = r.result;
-      };
+      r.onload = () => { const im = new Image(); im.onload = () => { sImg = im; drawStudio(); }; im.src = r.result; };
       r.readAsDataURL(f);
     });
-
-    [moodSel, posSel, wmText, quoteText].forEach(el => el.addEventListener("input", draw));
-
-    document.getElementById("dlBtn").addEventListener("click", () => {
+    ["sTone", "sPos", "sWm"].forEach(id => document.getElementById(id).addEventListener("input", drawStudio));
+    document.getElementById("sDl").addEventListener("click", () => {
       const a = document.createElement("a");
       a.download = "rik-studio-9x16.png";
-      a.href = c.toDataURL("image/png");
+      a.href = sCanvas.toDataURL("image/png");
       a.click();
     });
+    drawStudio();
 
-    draw();
+    // --- MENU 2: QUOTE OVERLAY ---
+    const qCanvas = document.getElementById("qCanvas");
+    const qCtx = qCanvas.getContext("2d");
+
+    function drawQuote() {
+      const bg = document.getElementById("qBg").value;
+      const size = Number(document.getElementById("qSize").value);
+      const text = document.getElementById("qText").value.trim() || "Tulis lirik atau quote kamu";
+      const sub = document.getElementById("qSub").value.trim();
+
+      qCtx.clearRect(0, 0, qCanvas.width, qCanvas.height);
+      if (bg === "dark") {
+        qCtx.fillStyle = "#0a0c0b";
+        qCtx.fillRect(0, 0, qCanvas.width, qCanvas.height);
+        qCanvas.classList.remove("checker");
+      } else {
+        qCanvas.classList.add("checker");
+      }
+
+      qCtx.fillStyle = "#f4f6f5";
+      qCtx.font = `700 ${size}px system-ui, sans-serif`;
+      qCtx.textAlign = "center";
+      drawWrapped(qCtx, text, qCanvas.width / 2, qCanvas.height * 0.48, qCanvas.width - 150, size * 1.32);
+
+      if (sub) {
+        qCtx.fillStyle = "rgba(255,255,255,0.65)";
+        qCtx.font = "600 30px system-ui, sans-serif";
+        qCtx.fillText(sub, qCanvas.width / 2, qCanvas.height * 0.62);
+      }
+    }
+    ["qText", "qBg", "qSize", "qSub"].forEach(id => document.getElementById(id).addEventListener("input", drawQuote));
+    document.getElementById("qDl").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = "rik-quote-overlay.png";
+      a.href = qCanvas.toDataURL("image/png");
+      a.click();
+    });
+    drawQuote();
+
+    // --- MENU 3: HOOK & HASHTAG ---
+    const HOOKS = {
+      jj: [
+        "Beat ini bikin susah skip 🔥\n\n#alightmotion #jedagjedug #presetam #jedagjedugam #editing #fyp",
+        "Yang nyari transisi clean, merapat 👇\n\n#presetam #alightmotionedit #jj #am #fypp",
+        "Cuma pakai 1 foto tapi hasilnya sehalus ini ✨\n\n#alightmotion #preset #jedagjedug #editor #fyp"
+      ],
+      galau: [
+        "Kadang bukan lupa, cuma lagi pura-pura biasa.\n\n#quotesgalau #liriklagu #musikindonesia #galau #fyp",
+        "Putar lagu ini kalau lagi kangen tapi gengsi.\n\n#lirik #storywa #quotes #bucin #sad #fyp",
+        "Nggak semua yang pergi perlu dikejar.\n\n#katakatagalau #quotesmalam #lyricedit #fyp"
+      ],
+      tpl: [
+        "Template clean 9:16 siap pakai, tinggal masukin foto ✨\n\n#capcuttemplate #capcut #aesthetic #template9x16 #fyp",
+        "Save dulu biar nanti gampang nyari pas mau edit.\n\n#capcutedit #templatecapcut #editingtips #fyp",
+        "Bikin video estetik cuma 10 detik.\n\n#capcut #templateviral #minimalist #fyp"
+      ],
+      global: [
+        "Clean 9:16 edit made in seconds ✨\n\n#capcuttemplate #alightmotion #edit #aesthetic #viral #fyp",
+        "Save this vibe for your next edit.\n\n#videoediting #lyricedit #minimal #trending #foryou",
+        "Simple transition, maximum mood.\n\n#editing #transition #template #reels #fyp"
+      ]
+    };
+
+    function genHook() {
+      const cat = document.getElementById("hCat").value;
+      const list = HOOKS[cat];
+      const pick = list[Math.floor(Math.random() * list.length)];
+      document.getElementById("hOut").textContent = pick;
+    }
+    document.getElementById("hCat").addEventListener("change", genHook);
+    document.getElementById("hGen").addEventListener("click", genHook);
+    document.getElementById("hCopy").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("hOut").textContent);
+      document.getElementById("hCopy").textContent = "Tersalin!";
+      setTimeout(() => document.getElementById("hCopy").textContent = "Copy Teks", 1200);
+    });
+    genHook();
+
+    // --- MENU 4: LINK VAULT ---
+    const V_KEY = "rik_studio_vault_v1";
+    function getVault() {
+      try { return JSON.parse(localStorage.getItem(V_KEY) || "[]"); } catch { return []; }
+    }
+    function renderVault() {
+      const items = getVault();
+      const el = document.getElementById("vList");
+      if (!items.length) { el.innerHTML = '<div class="desc" style="color:var(--muted);font-size:12px;">Belum ada link tersimpan.</div>'; return; }
+      el.innerHTML = items.map((it, i) => `
+        <div class="item">
+          <div class="item-meta">
+            <strong>${it.title}</strong>
+            <small>${it.url}</small>
+          </div>
+          <a class="btn" style="padding:7px 10px;font-size:11px;" href="${it.url}" target="_blank" rel="noopener noreferrer">Buka</a>
+          <button class="sec" style="padding:7px 10px;font-size:11px;" type="button" onclick="delVault(${i})">Hapus</button>
+        </div>
+      `).join("");
+    }
+    window.delVault = function(i) {
+      const items = getVault();
+      items.splice(i, 1);
+      localStorage.setItem(V_KEY, JSON.stringify(items));
+      renderVault();
+    };
+    document.getElementById("vAdd").addEventListener("click", () => {
+      const title = document.getElementById("vTitle").value.trim() || "Link Baru";
+      const url = document.getElementById("vUrl").value.trim();
+      if (!url) return;
+      const items = getVault();
+      items.unshift({ title, url });
+      localStorage.setItem(V_KEY, JSON.stringify(items));
+      document.getElementById("vTitle").value = "";
+      document.getElementById("vUrl").value = "";
+      renderVault();
+    });
+    renderVault();
   </script>
 </body>
 </html>
