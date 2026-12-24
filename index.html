@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rik Studio - All-in-One Creator Tools</title>
+  <title>Rik Studio - Multi-Ratio Creator Tools</title>
   <style>
     :root {
-      --bg: #0a0c0b;
-      --card: #131614;
-      --card-2: #1b1f1c;
-      --border: #262c28;
+      --bg: #090b0a;
+      --card: #121513;
+      --card-2: #191d1a;
+      --border: #252b27;
       --text: #f3f5f4;
       --muted: #94a09a;
       --accent: #22c55e;
       --accent-ink: #061209;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 14px 14px 86px; }
     .wrap { max-width: 540px; margin: 0 auto; }
 
-    /* Header */
     header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 6px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
@@ -39,8 +39,7 @@
       padding: 4px 8px; border-radius: 999px;
     }
 
-    /* Views */
-    .view { display: none; animation: fade 0.18s ease; }
+    .view { display: none; animation: fade 0.16s ease; }
     .view.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -52,11 +51,12 @@
     .box p.desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
 
     label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
-    input[type="text"], input[type="file"], select, textarea {
+    input[type="text"], input[type="file"], input[type="range"], select, textarea {
       width: 100%; background: var(--card-2); border: 1px solid var(--border);
       color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 13px; outline: none;
     }
-    textarea { min-height: 76px; resize: vertical; }
+    input[type="range"] { padding: 6px 0; accent-color: var(--accent); }
+    textarea { min-height: 74px; resize: vertical; }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -64,17 +64,23 @@
 
     button, .btn {
       background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 11px;
-      padding: 11px 14px; font-weight: 800; font-size: 13px; cursor: pointer;
+      padding: 10px 13px; font-weight: 800; font-size: 12px; cursor: pointer;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
     button.full, .btn.full { width: 100%; margin-top: 12px; }
     button.sec, .btn.sec { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    button.danger { background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    button.toggle-on { background: rgba(34,197,94,0.18); color: var(--accent); border: 1px solid rgba(34,197,94,0.45); }
 
     .preview {
       margin-top: 12px; background: #060707; border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px; display: flex; justify-content: center;
+      border-radius: 14px; padding: 10px; display: flex; justify-content: center; align-items: center;
     }
-    canvas { width: 100%; max-width: 240px; aspect-ratio: 9 / 16; border-radius: 10px; background: #101211; }
+    canvas {
+      max-width: 100%; max-height: 400px; border-radius: 10px; background: #101211;
+      touch-action: none; cursor: grab;
+    }
+    canvas.locked { cursor: default; touch-action: auto; }
     canvas.checker {
       background-image: linear-gradient(45deg,#1b1f1c 25%,transparent 25%),
         linear-gradient(-45deg,#1b1f1c 25%,transparent 25%),
@@ -84,27 +90,24 @@
       background-position: 0 0,0 8px,8px -8px,-8px 0;
     }
 
-    /* Output Card */
+    .layer-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .layer-item {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; cursor: pointer;
+    }
+    .layer-item.active { border-color: var(--accent); }
+    .layer-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
     .out-card {
       background: var(--card-2); border: 1px solid var(--border);
       border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; line-height: 1.5;
       white-space: pre-wrap;
     }
 
-    /* Vault List */
-    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .item {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .item-meta { min-width: 0; flex: 1; }
-    .item strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .item small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Bottom Nav */
     nav.bottom {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: rgba(10, 12, 11, 0.96); border-top: 1px solid var(--border);
+      background: rgba(9, 11, 10, 0.96); border-top: 1px solid var(--border);
       backdrop-filter: blur(10px);
     }
     .nav-inner {
@@ -127,7 +130,7 @@
         <div class="logo">RS</div>
         <div>
           <h1>Rik Studio</h1>
-          <div class="sub">Toolkit Gratis Kreator &amp; Editor</div>
+          <div class="sub">Multi-Ratio · Text Drag · WM Preset</div>
         </div>
       </div>
       <div class="header-actions">
@@ -136,14 +139,27 @@
       </div>
     </header>
 
-    <!-- MENU 1: STUDIO 9:16 -->
+    <!-- MENU 1: STUDIO -->
     <section id="view-studio" class="view active">
       <div class="box">
-        <h2>Studio Foto 9:16</h2>
-        <p class="desc">Crop otomatis 9:16, atur tone, dan tambah watermark tipis.</p>
+        <h2>Studio Foto &amp; WM</h2>
+        <p class="desc">Pilih rasio, tambah teks bergaya, geser di kanvas, dan pilih foto WM buatanmu.</p>
 
-        <label for="sFile">Pilih Foto</label>
-        <input id="sFile" type="file" accept="image/*" />
+        <div class="grid2">
+          <div>
+            <label for="sFile">Foto Utama</label>
+            <input id="sFile" type="file" accept="image/*" />
+          </div>
+          <div>
+            <label for="sRatio">Rasio</label>
+            <select id="sRatio">
+              <option value="9:16">9:16 (Story / TikTok)</option>
+              <option value="4:5">4:5 (Feed Portrait)</option>
+              <option value="1:1">1:1 (Square)</option>
+              <option value="16:9">16:9 (Landscape)</option>
+            </select>
+          </div>
+        </div>
 
         <div class="grid2">
           <div>
@@ -156,19 +172,47 @@
             </select>
           </div>
           <div>
-            <label for="sPos">Posisi Watermark</label>
-            <select id="sPos">
-              <option value="center">Tengah</option>
-              <option value="bottom">Bawah</option>
-              <option value="top">Atas</option>
-            </select>
+            <label for="sWmImg">Foto WM (Milik Admin)</label>
+            <select id="sWmImg"></select>
           </div>
         </div>
 
-        <label for="sWm">Teks Watermark</label>
-        <input id="sWm" type="text" placeholder="Contoh: 9:16 · @handle" />
+        <label for="sWmScale">Ukuran Foto WM: <span id="sWmScaleVal">28%</span></label>
+        <input id="sWmScale" type="range" min="10" max="70" value="28" />
 
-        <button class="full" id="sDl" type="button">Download PNG 9:16</button>
+        <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+
+        <h2>Layer Teks</h2>
+        <label for="tInput">Isi Teks</label>
+        <input id="tInput" type="text" placeholder="Ketik teks atau watermark..." />
+
+        <div class="grid2">
+          <div>
+            <label for="tStyle">Gaya Teks</label>
+            <select id="tStyle">
+              <option value="clean">Clean Sans</option>
+              <option value="impact">Bold Impact</option>
+              <option value="italic">Italic Serif</option>
+              <option value="mono">Mono Tech</option>
+              <option value="outline">Outline</option>
+              <option value="box">Shadow Box</option>
+            </select>
+          </div>
+          <div>
+            <label for="tSize">Ukuran Teks: <span id="tSizeVal">48</span>px</label>
+            <input id="tSize" type="range" min="20" max="120" value="48" />
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="tAdd" type="button">+ Tambah Teks</button>
+          <button id="tDragToggle" class="toggle-on" type="button">Geser Teks: ON</button>
+          <button id="tDelete" class="danger" type="button">Hapus Teks</button>
+        </div>
+
+        <div id="layerList" class="layer-list"></div>
+
+        <button class="full" id="sDl" type="button">Download PNG</button>
 
         <div class="preview">
           <canvas id="sCanvas" width="1080" height="1920"></canvas>
@@ -176,35 +220,51 @@
       </div>
     </section>
 
-    <!-- MENU 2: QUOTE / LIRIK OVERLAY -->
+    <!-- MENU 2: QUOTE -->
     <section id="view-quote" class="view">
       <div class="box">
         <h2>Quote &amp; Lirik Overlay</h2>
-        <p class="desc">Bikin gambar teks 9:16 untuk ditempel di CapCut atau Alight Motion.</p>
-
-        <label for="qText">Teks Quote / Lirik</label>
-        <textarea id="qText" placeholder="Tulis lirik atau quote singkat di sini..."></textarea>
+        <p class="desc">Export teks multi-rasio (transparan atau gelap) untuk CapCut / AM.</p>
 
         <div class="grid2">
           <div>
-            <label for="qBg">Background</label>
-            <select id="qBg">
-              <option value="transparent">Transparan (Overlay)</option>
-              <option value="dark">Hitam Minimalis</option>
+            <label for="qRatio">Rasio</label>
+            <select id="qRatio">
+              <option value="9:16">9:16</option>
+              <option value="4:5">4:5</option>
+              <option value="1:1">1:1</option>
+              <option value="16:9">16:9</option>
             </select>
           </div>
           <div>
-            <label for="qSize">Ukuran Teks</label>
-            <select id="qSize">
-              <option value="52">Sedang</option>
-              <option value="68">Besar</option>
-              <option value="40">Kecil Rapi</option>
+            <label for="qBg">Background</label>
+            <select id="qBg">
+              <option value="transparent">Transparan</option>
+              <option value="dark">Hitam Minimalis</option>
             </select>
           </div>
         </div>
 
-        <label for="qSub">Credit / Sub-teks (opsional)</label>
-        <input id="qSub" type="text" placeholder="Contoh: @handle" />
+        <label for="qText">Teks Quote / Lirik</label>
+        <textarea id="qText" placeholder="Tulis lirik atau quote..."></textarea>
+
+        <div class="grid2">
+          <div>
+            <label for="qStyle">Gaya Teks</label>
+            <select id="qStyle">
+              <option value="clean">Clean Sans</option>
+              <option value="impact">Bold Impact</option>
+              <option value="italic">Italic Serif</option>
+              <option value="mono">Mono Tech</option>
+              <option value="outline">Outline</option>
+              <option value="box">Shadow Box</option>
+            </select>
+          </div>
+          <div>
+            <label for="qSize">Ukuran: <span id="qSizeVal">56</span>px</label>
+            <input id="qSize" type="range" min="24" max="120" value="56" />
+          </div>
+        </div>
 
         <button class="full" id="qDl" type="button">Download Overlay PNG</button>
 
@@ -214,13 +274,13 @@
       </div>
     </section>
 
-    <!-- MENU 3: HOOK & HASHTAG -->
+    <!-- MENU 3: HOOK -->
     <section id="view-hook" class="view">
       <div class="box">
         <h2>Hook &amp; Hashtag Generator</h2>
-        <p class="desc">Siap copy buat TikTok, Reels, atau YouTube Shorts.</p>
+        <p class="desc">Siap copy buat TikTok, Reels, atau Shorts.</p>
 
-        <label for="hCat">Pilih Tema Konten</label>
+        <label for="hCat">Tema Konten</label>
         <select id="hCat">
           <option value="jj">Jedag Jedug / Alight Motion</option>
           <option value="galau">Lyric / Quote Galau</option>
@@ -237,12 +297,403 @@
       </div>
     </section>
 
-    <!-- MENU 4: LINK VAULT -->
-    <section id="view-vault" class="view">
+    <!-- MENU 4: WA CHANNEL -->
+    <section id="view-wa" class="view">
       <div class="box">
-        <h2>Saluran WhatsApp Resmi</h2>
-        <p class="desc">Update preset, template, dan info rilis terbaru Rik Studio.</p>
-        <a class="btn full" style="margin-top:0;" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Gabung Saluran WhatsApp</a>
+        <h2>Saluran WhatsApp Rik Studio</h2>
+        <p class="desc">Update preset, aset watermark, dan info rilis terbaru langsung di WhatsApp.</p>
+        <a class="btn full" style="margin-top:4px;" href="https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H" target="_blank" rel="noopener noreferrer">Gabung Saluran WhatsApp</a>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-target="view-studio"><span class="ico">🖼️</span>Studio</button>
+      <button class="nav-btn" data-target="view-quote"><span class="ico">✍️</span>Quote</button>
+      <button class="nav-btn" data-target="view-hook"><span class="ico">🔥</span>Hook</button>
+      <button class="nav-btn" data-target="view-wa"><span class="ico">📢</span>Channel</button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // DAFTAR FOTO WM KHUSUS ADMIN (ganti URL dengan foto PNG WM milikmu)
+    // =========================================================================
+    const CUSTOM_WM_IMAGES = [
+      { label: "Tanpa Foto WM", url: "" },
+      { label: "WM RTGY Dark", url: "https://dummyimage.com/400x120/000000/ffffff.png&text=RTGY+WM" },
+      { label: "WM 9:16 Clean", url: "https://dummyimage.com/400x120/111111/22c55e.png&text=RIK+STUDIO" }
+    ];
+
+    const RATIOS = {
+      "9:16": [1080, 1920],
+      "4:5": [1080, 1350],
+      "1:1": [1080, 1080],
+      "16:9": [1920, 1080]
+    };
+
+    // Navigasi tab
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.target).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Helper gaya teks
+    function applyTextStyle(ctx, style, size) {
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      if (style === "impact") {
+        ctx.font = `900 ${size}px Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif`;
+      } else if (style === "italic") {
+        ctx.font = `italic 700 ${size}px Georgia, "Times New Roman", serif`;
+      } else if (style === "mono") {
+        ctx.font = `700 ${size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      } else {
+        ctx.font = `700 ${size}px system-ui, -apple-system, sans-serif`;
+      }
+    }
+
+    function drawStyledText(ctx, text, x, y, size, style, maxW) {
+      ctx.save();
+      applyTextStyle(ctx, style, size);
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+        else line = test;
+      }
+      if (line) lines.push(line);
+
+      const lineH = size * 1.25;
+      const startY = y - ((lines.length - 1) * lineH) / 2;
+
+      lines.forEach((l, i) => {
+        const ly = startY + i * lineH;
+        if (style === "box") {
+          const padX = 24, padY = 10;
+          const tw = ctx.measureText(l).width;
+          ctx.fillStyle = "rgba(0,0,0,0.68)";
+          ctx.fillRect(x - tw / 2 - padX, ly - lineH / 2 + 4, tw + padX * 2, lineH - padY);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(l, x, ly);
+        } else if (style === "outline") {
+          ctx.lineWidth = Math.max(3, size * 0.08);
+          ctx.strokeStyle = "rgba(0,0,0,0.9)";
+          ctx.strokeText(l, x, ly);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(l, x, ly);
+        } else {
+          ctx.shadowColor = "rgba(0,0,0,0.65)";
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = "#f4f6f5";
+          ctx.fillText(l, x, ly);
+        }
+      });
+      ctx.restore();
+    }
+
+    // --- MENU 1: STUDIO ---
+    const sCanvas = document.getElementById("sCanvas");
+    const sCtx = sCanvas.getContext("2d");
+    const sWmSelect = document.getElementById("sWmImg");
+    const layerListEl = document.getElementById("layerList");
+    const tInput = document.getElementById("tInput");
+    const tStyle = document.getElementById("tStyle");
+    const tSize = document.getElementById("tSize");
+    const tDragToggle = document.getElementById("tDragToggle");
+
+    let sImg = null;
+    let wmImg = null;
+    let dragEnabled = true;
+    let draggingLayerIdx = null;
+    let dragOffset = { x: 0, y: 0 };
+
+    let textLayers = [
+      { text: "9:16 · @handle", style: "clean", size: 42, x: 540, y: 960 }
+    ];
+    let activeLayerIdx = 0;
+
+    CUSTOM_WM_IMAGES.forEach((wm, i) => {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = wm.label;
+      sWmSelect.appendChild(opt);
+    });
+
+    function loadSelectedWmImage() {
+      const cfg = CUSTOM_WM_IMAGES[Number(sWmSelect.value) || 0];
+      if (!cfg || !cfg.url) { wmImg = null; drawStudio(); return; }
+      const im = new Image();
+      im.crossOrigin = "anonymous";
+      im.onload = () => { wmImg = im; drawStudio(); };
+      im.onerror = () => { wmImg = null; drawStudio(); };
+      im.src = cfg.url;
+    }
+
+    function syncActiveLayerControls() {
+      const layer = textLayers[activeLayerIdx];
+      if (!layer) {
+        tInput.value = "";
+        renderLayerList();
+        return;
+      }
+      tInput.value = layer.text;
+      tStyle.value = layer.style;
+      tSize.value = String(layer.size);
+      document.getElementById("tSizeVal").textContent = `${layer.size}`;
+      renderLayerList();
+    }
+
+    function renderLayerList() {
+      if (!textLayers.length) {
+        layerListEl.innerHTML = '<div class="sub">Belum ada layer teks. Klik "+ Tambah Teks".</div>';
+        return;
+      }
+      layerListEl.innerHTML = textLayers.map((l, idx) => `
+        <div class="layer-item ${idx === activeLayerIdx ? "active" : ""}" onclick="selectLayer(${idx})">
+          <span>#${idx + 1} · ${l.text || "(kosong)"} (${l.style})</span>
+          <small>${Math.round(l.x)}, ${Math.round(l.y)}</small>
+        </div>
+      `).join("");
+    }
+
+    window.selectLayer = function(idx) {
+      activeLayerIdx = idx;
+      syncActiveLayerControls();
+      drawStudio();
+    };
+
+    function drawStudio() {
+      const [w, h] = RATIOS[document.getElementById("sRatio").value] || [1080, 1920];
+      sCanvas.width = w;
+      sCanvas.height = h;
+
+      sCtx.clearRect(0, 0, w, h);
+      sCtx.fillStyle = "#0e1110";
+      sCtx.fillRect(0, 0, w, h);
+
+      if (sImg) {
+        sCtx.save();
+        sCtx.filter = document.getElementById("sTone").value;
+        const sc = Math.max(w / sImg.width, h / sImg.height);
+        const dw = sImg.width * sc, dh = sImg.height * sc;
+        sCtx.drawImage(sImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        sCtx.restore();
+      }
+
+      if (wmImg) {
+        const scalePct = Number(document.getElementById("sWmScale").value) / 100;
+        const wmW = w * scalePct;
+        const wmH = (wmImg.height / wmImg.width) * wmW;
+        sCtx.drawImage(wmImg, (w - wmW) / 2, h - wmH - 60, wmW, wmH);
+      }
+
+      textLayers.forEach((l, idx) => {
+        if (!l.text) return;
+        drawStyledText(sCtx, l.text, l.x, l.y, l.size, l.style, w - 120);
+        if (idx === activeLayerIdx && dragEnabled) {
+          sCtx.save();
+          sCtx.strokeStyle = "rgba(34,197,94,0.8)";
+          sCtx.setLineDash([8, 6]);
+          sCtx.lineWidth = 3;
+          sCtx.strokeRect(l.x - 160, l.y - l.size * 0.7, 320, l.size * 1.4);
+          sCtx.restore();
+        }
+      });
+    }
+
+    function canvasCoords(evt) {
+      const rect = sCanvas.getBoundingClientRect();
+      return {
+        x: ((evt.clientX - rect.left) / rect.width) * sCanvas.width,
+        y: ((evt.clientY - rect.top) / rect.height) * sCanvas.height
+      };
+    }
+
+    sCanvas.addEventListener("pointerdown", (e) => {
+      if (!dragEnabled || !textLayers.length) return;
+      const pt = canvasCoords(e);
+      let hit = -1;
+      for (let i = textLayers.length - 1; i >= 0; i--) {
+        const l = textLayers[i];
+        if (Math.abs(pt.x - l.x) < 220 && Math.abs(pt.y - l.y) < Math.max(60, l.size)) {
+          hit = i;
+          break;
+        }
+      }
+      if (hit === -1) return;
+      activeLayerIdx = hit;
+      draggingLayerIdx = hit;
+      dragOffset = { x: pt.x - textLayers[hit].x, y: pt.y - textLayers[hit].y };
+      sCanvas.setPointerCapture(e.pointerId);
+      syncActiveLayerControls();
+      drawStudio();
+    });
+
+    sCanvas.addEventListener("pointermove", (e) => {
+      if (draggingLayerIdx === null || !dragEnabled) return;
+      const pt = canvasCoords(e);
+      textLayers[draggingLayerIdx].x = Math.max(40, Math.min(sCanvas.width - 40, pt.x - dragOffset.x));
+      textLayers[draggingLayerIdx].y = Math.max(40, Math.min(sCanvas.height - 40, pt.y - dragOffset.y));
+      drawStudio();
+    });
+
+    sCanvas.addEventListener("pointerup", () => {
+      draggingLayerIdx = null;
+      renderLayerList();
+    });
+
+    document.getElementById("sFile").addEventListener("change", e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { const im = new Image(); im.onload = () => { sImg = im; drawStudio(); }; im.src = r.result; };
+      r.readAsDataURL(f);
+    });
+
+    document.getElementById("sRatio").addEventListener("change", () => {
+      const [w, h] = RATIOS[document.getElementById("sRatio").value] || [1080, 1920];
+      textLayers.forEach(l => { l.x = w / 2; l.y = Math.min(h - 100, Math.max(100, l.y)); });
+      drawStudio();
+    });
+
+    document.getElementById("sTone").addEventListener("change", drawStudio);
+    sWmSelect.addEventListener("change", loadSelectedWmImage);
+    document.getElementById("sWmScale").addEventListener("input", e => {
+      document.getElementById("sWmScaleVal").textContent = `${e.target.value}%`;
+      drawStudio();
+    });
+
+    tInput.addEventListener("input", () => {
+      if (!textLayers[activeLayerIdx]) return;
+      textLayers[activeLayerIdx].text = tInput.value;
+      renderLayerList();
+      drawStudio();
+    });
+    tStyle.addEventListener("change", () => {
+      if (!textLayers[activeLayerIdx]) return;
+      textLayers[activeLayerIdx].style = tStyle.value;
+      renderLayerList();
+      drawStudio();
+    });
+    tSize.addEventListener("input", () => {
+      document.getElementById("tSizeVal").textContent = tSize.value;
+      if (!textLayers[activeLayerIdx]) return;
+      textLayers[activeLayerIdx].size = Number(tSize.value);
+      drawStudio();
+    });
+
+    document.getElementById("tAdd").addEventListener("click", () => {
+      const [w, h] = RATIOS[document.getElementById("sRatio").value] || [1080, 1920];
+      textLayers.push({
+        text: tInput.value.trim() || "Teks Baru",
+        style: tStyle.value,
+        size: Number(tSize.value),
+        x: w / 2,
+        y: h * 0.35
+      });
+      activeLayerIdx = textLayers.length - 1;
+      syncActiveLayerControls();
+      drawStudio();
+    });
+
+    tDragToggle.addEventListener("click", () => {
+      dragEnabled = !dragEnabled;
+      tDragToggle.textContent = `Geser Teks: ${dragEnabled ? "ON" : "OFF"}`;
+      tDragToggle.className = dragEnabled ? "toggle-on" : "sec";
+      sCanvas.classList.toggle("locked", !dragEnabled);
+      drawStudio();
+    });
+
+    document.getElementById("tDelete").addEventListener("click", () => {
+      if (!textLayers.length) return;
+      textLayers.splice(activeLayerIdx, 1);
+      activeLayerIdx = Math.max(0, activeLayerIdx - 1);
+      syncActiveLayerControls();
+      drawStudio();
+    });
+
+    document.getElementById("sDl").addEventListener("click", () => {
+      const prevDrag = dragEnabled;
+      dragEnabled = false;
+      drawStudio();
+      const a = document.createElement("a");
+      a.download = `rik-studio-${document.getElementById("sRatio").value.replace(":", "x")}.png`;
+      a.href = sCanvas.toDataURL("image/png");
+      a.click();
+      dragEnabled = prevDrag;
+      drawStudio();
+    });
+
+    // --- MENU 2: QUOTE ---
+    const qCanvas = document.getElementById("qCanvas");
+    const qCtx = qCanvas.getContext("2d");
+
+    function drawQuote() {
+      const [w, h] = RATIOS[document.getElementById("qRatio").value] || [1080, 1920];
+      qCanvas.width = w;
+      qCanvas.height = h;
+
+      const bg = document.getElementById("qBg").value;
+      const size = Number(document.getElementById("qSize").value);
+      const style = document.getElementById("qStyle").value;
+      const text = document.getElementById("qText").value.trim() || "Tulis lirik atau quote kamu";
+
+      document.getElementById("qSizeVal").textContent = `${size}`;
+      qCtx.clearRect(0, 0, w, h);
+      if (bg === "dark") {
+        qCtx.fillStyle = "#0a0c0b";
+        qCtx.fillRect(0, 0, w, h);
+        qCanvas.classList.remove("checker");
+      } else {
+        qCanvas.classList.add("checker");
+      }
+      drawStyledText(qCtx, text, w / 2, h / 2, size, style, w - 140);
+    }
+    ["qRatio", "qBg", "qText", "qStyle", "qSize"].forEach(id => document.getElementById(id).addEventListener("input", drawQuote));
+
+    document.getElementById("qDl").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = `rik-quote-${document.getElementById("qRatio").value.replace(":", "x")}.png`;
+      a.href = qCanvas.toDataURL("image/png");
+      a.click();
+    });
+
+    // --- MENU 3: HOOK ---
+    const HOOKS = {
+      jj: ["Beat ini bikin susah skip 🔥\n\n#alightmotion #jedagjedug #presetam #fyp"],
+      galau: ["Kadang bukan lupa, cuma lagi pura-pura biasa.\n\n#quotesgalau #liriklagu #fyp"],
+      tpl: ["Template clean siap pakai, tinggal masukin foto ✨\n\n#capcuttemplate #aesthetic #fyp"],
+      global: ["Clean edit made in seconds ✨\n\n#capcuttemplate #alightmotion #edit #fyp"]
+    };
+    function genHook() {
+      const list = HOOKS[document.getElementById("hCat").value] || HOOKS.jj;
+      document.getElementById("hOut").textContent = list[Math.floor(Math.random() * list.length)];
+    }
+    document.getElementById("hCat").addEventListener("change", genHook);
+    document.getElementById("hGen").addEventListener("click", genHook);
+    document.getElementById("hCopy").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("hOut").textContent);
+      document.getElementById("hCopy").textContent = "Tersalin!";
+      setTimeout(() => document.getElementById("hCopy").textContent = "Copy Teks", 1200);
+    });
+
+    syncActiveLayerControls();
+    loadSelectedWmImage();
+    drawQuote();
+    genHook();
+  </script>
+</body>
+</html>
+tsApp</a>
       </div>
 
       <div class="box">
