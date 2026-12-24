@@ -3,159 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rik Template - TikTok Comment AM Finder</title>
+  <title>Rik Studio - 9:16 Prep &amp; Watermark</title>
   <style>
     :root {
-      --bg: #0c0e0d;
-      --card: #151816;
-      --card-2: #1d211e;
-      --border: #2b312e;
+      --bg: #0b0d0c;
+      --card: #141715;
+      --card-2: #1c201d;
+      --border: #282e2b;
       --text: #f3f5f4;
       --muted: #98a39e;
-      --accent: #a3e635;
-      --accent-ink: #0b1304;
+      --accent: #22c55e;
+      --accent-ink: #07130b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 20px 14px 60px; }
+    body { background: var(--bg); color: var(--text); padding: 18px 14px 56px; }
     .wrap { max-width: 540px; margin: 0 auto; }
-    .sheet {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 18px; margin-bottom: 14px;
+    header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .logo { background: var(--accent); color: var(--accent-ink); font-weight: 900; padding: 7px 10px; border-radius: 10px; font-size: 13px; }
+    h1 { font-size: 18px; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
+    input[type="text"], input[type="file"], select {
+      width: 100%; background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 13px; outline: none;
     }
-    h1 { font-size: 18px; margin-bottom: 4px; }
-    .sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-    .input-wrap {
-      display: flex; align-items: center; gap: 8px;
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button {
+      width: 100%; margin-top: 12px; background: var(--accent); color: var(--accent-ink);
+      border: 0; border-radius: 12px; padding: 12px; font-weight: 800; font-size: 14px; cursor: pointer;
     }
-    input {
-      flex: 1; background: transparent; border: 0; color: var(--text);
-      font-size: 13px; outline: none;
+    .preview {
+      margin-top: 12px; background: #070808; border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px; display: flex; justify-content: center;
     }
-    button, .btn {
-      width: 100%; border: 0; border-radius: 14px; padding: 12px 14px;
-      font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .btn-sec { background: var(--card-2); color: var(--text); border: 1px solid var(--border); margin-bottom: 8px; }
-    .btn-pri { background: var(--accent); color: var(--accent-ink); }
-    .result-box {
-      margin-top: 12px; padding: 14px; border-radius: 14px;
-      background: var(--card-2); border: 1px solid var(--border); font-size: 13px;
-    }
-    .empty-msg { color: #fca5a5; font-weight: 600; }
-    .history { display: flex; flex-direction: column; gap: 10px; }
-    .h-item {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .h-item small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; word-break: break-all; }
-    .btn-sm { width: auto; padding: 8px 12px; font-size: 12px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); }
+    canvas { width: 100%; max-width: 280px; aspect-ratio: 9 / 16; border-radius: 10px; background: #111; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="sheet">
-      <h1>Rik Template · Create from a link</h1>
-      <div class="sub">Cek komentar TikTok untuk menemukan link preset Alight Motion</div>
+    <header>
+      <div class="logo">RS</div>
+      <div>
+        <h1>Rik Studio</h1>
+        <div class="sub">Gratis · Tanpa Login · 9:16 Prep &amp; Watermark</div>
+      </div>
+    </header>
 
-      <div class="input-wrap">
-        <span>🔗</span>
-        <input id="linkInput" type="text" placeholder="Paste a TikTok video link..." />
+    <section class="box">
+      <label for="imgInput">Pilih Foto (opsional untuk teks saja)</label>
+      <input id="imgInput" type="file" accept="image/*" />
+
+      <div class="grid2">
+        <div>
+          <label for="moodSel">Tone</label>
+          <select id="moodSel">
+            <option value="none">Natural</option>
+            <option value="contrast(1.22) brightness(0.86) saturate(0.85)">Dark Minimal</option>
+            <option value="contrast(1.16) saturate(1.15)">Clean Pop</option>
+            <option value="grayscale(1) contrast(1.25)">BW Editorial</option>
+          </select>
+        </div>
+        <div>
+          <label for="posSel">Posisi Watermark</label>
+          <select id="posSel">
+            <option value="center">Tengah</option>
+            <option value="bottom">Bawah</option>
+            <option value="top">Atas</option>
+          </select>
+        </div>
       </div>
 
-      <button id="pasteBtn" class="btn-sec" type="button">Paste</button>
-      <button id="checkBtn" class="btn-pri" type="button">Cari Preset di Komentar</button>
+      <label for="wmText">Teks Watermark / Tag</label>
+      <input id="wmText" type="text" placeholder="Contoh: 9:16 · @handle" />
 
-      <div id="resultBox" class="result-box" hidden></div>
-    </div>
+      <label for="quoteText">Teks Quote / Lirik (opsional)</label>
+      <input id="quoteText" type="text" placeholder="Tulis lirik atau quote singkat..." />
 
-    <div class="history" id="historyList"></div>
+      <button id="dlBtn" type="button">Download Hasil 9:16 (PNG)</button>
+
+      <div class="preview">
+        <canvas id="c" width="1080" height="1920"></canvas>
+      </div>
+    </section>
   </div>
 
   <script>
-    // Isi URL backend/worker kamu jika sudah punya (harus mengembalikan { presetUrl: "https://alight.link/..." } atau { presetUrl: null })
-    const SCANNER_ENDPOINT = "";
-    const HISTORY_KEY = "rt_comment_history_v1";
+    const c = document.getElementById("c");
+    const ctx = c.getContext("2d");
+    const imgInput = document.getElementById("imgInput");
+    const moodSel = document.getElementById("moodSel");
+    const posSel = document.getElementById("posSel");
+    const wmText = document.getElementById("wmText");
+    const quoteText = document.getElementById("quoteText");
 
-    // Mapping cadangan lokal (opsional)
-    const LOCAL_COMMENTS_MAP = {
-      // "7381112223334445556": "https://alight.link/contoh-preset"
-    };
+    let img = null;
 
-    function extractVideoId(url) {
-      const m = (url || "").match(/\/video\/(\d+)/) || (url || "").match(/\b(\d{15,})\b/);
-      return m ? m[1] : null;
-    }
+    function draw() {
+      ctx.save();
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#0e1110";
+      ctx.fillRect(0, 0, c.width, c.height);
 
-    function loadHistory() {
-      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); }
-      catch { return []; }
-    }
-
-    function renderHistory() {
-      const items = loadHistory();
-      const el = document.getElementById("historyList");
-      el.innerHTML = items.map(it => `
-        <div class="h-item">
-          <div>
-            <strong>${it.found ? "Preset Ditemukan" : "tidak ada link di video ini"}</strong>
-            <small>${it.url}</small>
-          </div>
-          ${it.presetUrl ? `<a class="btn-sm" href="${it.presetUrl}" target="_blank" rel="noopener noreferrer">Buka AM</a>` : ""}
-        </div>
-      `).join("");
-    }
-
-    async function scanCommentPreset(url) {
-      const vid = extractVideoId(url);
-      if (vid && LOCAL_COMMENTS_MAP[vid]) return LOCAL_COMMENTS_MAP[vid];
-
-      if (!SCANNER_ENDPOINT) return null;
-      const res = await fetch(`${SCANNER_ENDPOINT}?url=${encodeURIComponent(url)}`);
-      if (!res.ok) return null;
-      const data = await res.json();
-      const found = data?.presetUrl || "";
-      return /^https?:\/\/(alight\.link|www\.alightmotion\.com|alightmotion\.com)/i.test(found) ? found : null;
-    }
-
-    document.getElementById("pasteBtn").addEventListener("click", async () => {
-      try {
-        const text = await navigator.clipboard.readText();
-        if (text) document.getElementById("linkInput").value = text.trim();
-      } catch {
-        document.getElementById("linkInput").focus();
-      }
-    });
-
-    document.getElementById("checkBtn").addEventListener("click", async () => {
-      const url = document.getElementById("linkInput").value.trim();
-      const box = document.getElementById("resultBox");
-      if (!url) return;
-
-      box.hidden = false;
-      box.innerHTML = "Mengecek komentar TikTok...";
-
-      const presetUrl = await scanCommentPreset(url);
-      const history = loadHistory();
-
-      if (presetUrl) {
-        box.innerHTML = `
-          <div style="margin-bottom:10px">Link Alight Motion ditemukan di komentar:</div>
-          <a class="btn btn-pri" href="${presetUrl}" target="_blank" rel="noopener noreferrer">Buka di Alight Motion</a>
-        `;
-        history.unshift({ url, presetUrl, found: true });
-      } else {
-        box.innerHTML = `<div class="empty-msg">tidak ada link di video ini</div>`;
-        history.unshift({ url, presetUrl: "", found: false });
+      if (img) {
+        ctx.filter = moodSel.value;
+        const scale = Math.max(c.width / img.width, c.height / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        ctx.drawImage(img, (c.width - w) / 2, (c.height - h) / 2, w, h);
+        ctx.filter = "none";
       }
 
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
-      renderHistory();
+      const quote = quoteText.value.trim();
+      if (quote) {
+        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "#f4f6f5";
+        ctx.font = "700 54px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        wrapText(quote, c.width / 2, c.height * 0.48, c.width - 140, 72);
+      }
+
+      const wm = wmText.value.trim();
+      if (wm) {
+        const y = posSel.value === "top" ? 140 : posSel.value === "bottom" ? c.height - 130 : c.height / 2;
+        ctx.fillStyle = "rgba(255,255,255,0.72)";
+        ctx.font = "600 34px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(wm, c.width / 2, y);
+      }
+      ctx.restore();
+    }
+
+    function wrapText(text, x, y, maxW, lineH) {
+      const words = text.split(/\s+/);
+      let line = "";
+      const lines = [];
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxW && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      lines.push(line);
+      const startY = y - ((lines.length - 1) * lineH) / 2;
+      lines.forEach((l, i) => ctx.fillText(l, x, startY + i * lineH));
+    }
+
+    imgInput.addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => { img = im; draw(); };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
     });
 
-    renderHistory();
+    [moodSel, posSel, wmText, quoteText].forEach(el => el.addEventListener("input", draw));
+
+    document.getElementById("dlBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = "rik-studio-9x16.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+    });
+
+    draw();
   </script>
 </body>
 </html>
